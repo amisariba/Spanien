@@ -83,6 +83,32 @@
         .nav-menu a:hover {
             color: #666;
         }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            cursor: pointer;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            margin: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .image-container img {
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -282,10 +308,32 @@
         </div>
     </div>
 
+    <div class="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Fullscreen image">
+    </div>
+    
     <script>
         function toggleMenu() {
             document.querySelector('.nav-menu').classList.toggle('active');
         }
+        
+        function openLightbox(imgSrc) {
+            const lightbox = document.querySelector('.lightbox');
+            const lightboxImg = document.querySelector('#lightbox-img');
+            lightboxImg.src = imgSrc;
+            lightbox.style.display = 'block';
+        }
+
+        function closeLightbox() {
+            document.querySelector('.lightbox').style.display = 'none';
+        }
+
+        // Add click handlers to all images
+        document.querySelectorAll('.image-container img').forEach(img => {
+            img.onclick = function() {
+                openLightbox(this.src);
+            };
+        });
     </script>
 </body>
 </html>
