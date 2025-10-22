@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art House Neuss - Galerie</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+        .logo {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 1000;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding-top: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .image-container {
+            text-align: center;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+        .image-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .image-description {
+            margin: 5px 0;
+        }
+        .hamburger-menu {
+            position: fixed;
+            top: 60px;
+            left: 20px;
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .hamburger-menu div {
+            width: 25px;
+            height: 3px;
+            background-color: black;
+            margin: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: 100px;
+            left: -200px;
+            background-color: white;
+            padding: 20px;
+            width: 200px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            transition: left 0.3s ease;
+        }
+
+        .nav-menu.active {
+            left: 0;
+        }
+
+        .nav-menu a {
+            display: block;
+            padding: 10px 0;
+            text-decoration: none;
+            color: black;
+            font-weight: bold;
+        }
+
+        .nav-menu a:hover {
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">Art House Neuss</div>
+    
+    <div class="hamburger-menu" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <nav class="nav-menu">
+        <a href="wir-ueber-uns.html">Wir über uns</a>
+        <a href="der-kuenstler.html">Der Künstler</a>
+        <a href="info.html">Info</a>
+    </nav>
+
+    <div class="gallery">
+        <div class="image-container">
+            <img src="bild1.jpg" alt="Bild 1">
+            <div class="image-title">Titel Bild 1</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild2.jpg" alt="Bild 2">
+            <div class="image-title">Titel Bild 2</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild3.jpg" alt="Bild 3">
+            <div class="image-title">Titel Bild 3</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild4.jpg" alt="Bild 4">
+            <div class="image-title">Titel Bild 4</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild5.jpg" alt="Bild 5">
+            <div class="image-title">Titel Bild 5</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild6.jpg" alt="Bild 6">
+            <div class="image-title">Titel Bild 6</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild7.jpg" alt="Bild 7">
+            <div class="image-title">Titel Bild 7</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild8.jpg" alt="Bild 8">
+            <div class="image-title">Titel Bild 8</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild9.jpg" alt="Bild 9">
+            <div class="image-title">Titel Bild 9</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild10.jpg" alt="Bild 10">
+            <div class="image-title">Titel Bild 10</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild11.jpg" alt="Bild 11">
+            <div class="image-title">Titel Bild 11</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild12.jpg" alt="Bild 12">
+            <div class="image-title">Titel Bild 12</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild13.jpg" alt="Bild 13">
+            <div class="image-title">Titel Bild 13</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild14.jpg" alt="Bild 14">
+            <div class="image-title">Titel Bild 14</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild15.jpg" alt="Bild 15">
+            <div class="image-title">Titel Bild 15</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild16.jpg" alt="Bild 16">
+            <div class="image-title">Titel Bild 16</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild17.jpg" alt="Bild 17">
+            <div class="image-title">Titel Bild 17</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild18.jpg" alt="Bild 18">
+            <div class="image-title">Titel Bild 18</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild19.jpg" alt="Bild 19">
+            <div class="image-title">Titel Bild 19</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+        
+        <div class="image-container">
+            <img src="bild20.jpg" alt="Bild 20">
+            <div class="image-title">Titel Bild 20</div>
+            <div class="image-description">Beschreibung Zeile 1</div>
+            <div class="image-description">Beschreibung Zeile 2</div>
+            <div class="image-description">Beschreibung Zeile 3</div>
+            <div class="image-description">Beschreibung Zeile 4</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-menu').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
+
